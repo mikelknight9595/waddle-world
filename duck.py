@@ -338,7 +338,8 @@ def render():
     camera_y = max(0, min(HEIGHT - view_h,
                           player.y - view_h // 2))
 
-    os.system("clear")
+    sys.stdout.write("\033[H")
+    sys.stdout.flush()
 
     print(COLORS["gold"] + BOLD +
           "╔══════════════════════════════════════════════════════════╗")
@@ -447,7 +448,7 @@ def main():
 
     try:
         tty.setcbreak(fd)
-
+   print("\033[?25l\033[2J\033[H", end="", flush=True)
         while running:
             render()
 
