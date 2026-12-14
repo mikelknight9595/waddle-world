@@ -447,8 +447,10 @@ def main():
     old_settings = termios.tcgetattr(fd)
 
     try:
+            try:
         tty.setcbreak(fd)
-   print("\033[?25l\033[2J\033[H", end="", flush=True)
+        print("\033[?25l\033[2J\033[H", end="", flush=True)
+
         while running:
             render()
 
